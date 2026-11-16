@@ -14,11 +14,21 @@ CLEAN = DATA / "player_seasons_clean.csv"
 FIRST_SEASON = 1980
 LAST_SEASON = 2025
 
+# Players below both of these are treated as noise and removed.
+MIN_GAMES = 40
+MIN_MINUTES = 20
+
 
 def clean(df):
     """Apply the cleaning steps to the raw dataset, one step at a time."""
     # Step 1: keep only the seasons from 1980 through 2025.
     df = df[(df["season"] >= FIRST_SEASON) & (df["season"] <= LAST_SEASON)]
+
+    # Step 2: drop players who played under 40 games AND under 20 minutes per
+    # game; they are never real All-NBA candidates (this is mostly noise).
+    low_games = df["g"] < MIN_GAMES
+    low_minutes = df["mp_per_game"] < MIN_MINUTES
+    df = df[~(low_games & low_minutes)]
     return df.reset_index(drop=True)
 
 
