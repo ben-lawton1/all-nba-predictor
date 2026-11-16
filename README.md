@@ -13,6 +13,6 @@ The dataset covers every player on every team, season by season, from 1947 onwar
 
 ### Scope
 
-Although the data goes back to 1947, this project only looks at seasons after 1987.
+Although the data goes back to 1947, this project only looks at seasons after 1980.
 
 # Repo Layout
