@@ -7,6 +7,10 @@ Advanced.csv
     - g            (games)
     - usg_percent  (usage percentage)
     - vorp         (value over replacement player)
+    - per          (player efficiency rating)
+    - ws           (win shares)
+    - bpm          (box plus/minus)
+    - ts_percent   (true shooting %, our overall shooting-efficiency measure)
 
 End of Season Teams.csv  (this is where our target label comes from)
     - number_tm    (1st / 2nd / 3rd team)
@@ -15,10 +19,11 @@ End of Season Teams.csv  (this is where our target label comes from)
     (also needs season / player_id to line up with the stat files)
 
 Player Per Game.csv
-    - team         (tm)
+    - team
     - pos          (position)
     - g            (games)
     - mp_per_game  (minutes per game)
+    - fga_per_game (field goal attempts per game, i.e. shot volume)
     - fg_percent   (field goal %)
     - x3p_percent  (three-point %)
     - trb_per_game (total rebounds per game)
