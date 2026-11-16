@@ -37,7 +37,7 @@ Team Summaries.csv
     - win percentage only, added onto each player's row by team and season.
       There is no win % column, so it is computed as w / (w + l).
 
-Scope: seasons after 1987 only.
+Scope: seasons from 1980 on only.
 """
 
 # Imports: file paths and tables (DataFrames).
@@ -47,7 +47,7 @@ import pandas as pd
 
 # Where the raw CSVs live, and the first season we keep.
 ARCHIVE = Path(__file__).parent / "archive"
-FIRST_SEASON = 1988  # "after 1987"
+FIRST_SEASON = 1980
 
 # Columns to keep from each raw file (one list per file). season / player_id (and team for the
 # team join) are kept as keys so the tables can be merged later.
