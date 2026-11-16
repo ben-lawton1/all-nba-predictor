@@ -13,7 +13,7 @@ import pandas as pd
 from extract_data import extract
 
 # Where the raw merged dataset gets written.
-OUTPUT = Path(__file__).parent / "player_seasons_raw.csv"
+OUTPUT = Path(__file__).parent.parent / "data" / "player_seasons_raw.csv"
 
 
 def build():
@@ -37,12 +37,10 @@ def build():
     rows_per_player = players.groupby(["season", "player_id"])["g"].transform("size")
     stints = players[(rows_per_player > 1) & ~players["combined"]]
 
-    # For the combined rows, calculate win percentage as the average over the
-    # player's teams, weighted by games played with each team.
-    weighted = (stints["win_pct"] * stints["g"]).groupby(
-        [stints["season"], stints["player_id"]]).sum()
-    games = stints["g"].groupby([stints["season"], stints["player_id"]]).sum()
-    combined_win_pct = (weighted / games).rename("combined_win_pct")
+    # For the combined rows, use the win percentage of the team the player
+    # played the most games for.
+    main_team = stints.sort_values("g").groupby(["season", "player_id"])["win_pct"].last()
+    combined_win_pct = main_team.rename("combined_win_pct")
     players = players.merge(combined_win_pct, on=["season", "player_id"], how="left")
     players.loc[players["combined"], "win_pct"] = players["combined_win_pct"]
 

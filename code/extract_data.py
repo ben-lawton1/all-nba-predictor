@@ -46,7 +46,7 @@ from pathlib import Path
 import pandas as pd
 
 # Where the raw CSVs live, and the first season we keep.
-ARCHIVE = Path(__file__).parent / "archive"
+ARCHIVE = Path(__file__).parent.parent / "archive"
 FIRST_SEASON = 1980
 
 # Columns to keep from each raw file (one list per file). season / player_id (and team for the
