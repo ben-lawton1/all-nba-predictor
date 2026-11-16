@@ -40,14 +40,16 @@ Team Summaries.csv
 Scope: seasons after 1987 only.
 """
 
+# Imports: file paths and tables (DataFrames).
 from pathlib import Path
 
 import pandas as pd
 
+# Where the raw CSVs live, and the first season we keep.
 ARCHIVE = Path(__file__).parent / "archive"
 FIRST_SEASON = 1988  # "after 1987"
 
-# Columns to keep from each raw file. season / player_id (and team for the
+# Columns to keep from each raw file (one list per file). season / player_id (and team for the
 # team join) are kept as keys so the tables can be merged later.
 ADVANCED_COLS = ["season", "player_id", "player", "team", "g",
                  "usg_percent", "vorp", "per", "ws", "bpm", "ts_percent"]
@@ -61,12 +63,14 @@ TEAM_COLS = ["season", "team", "abbreviation", "w", "l"]
 
 def load(filename, columns):
     """Read only the wanted columns of one raw CSV, limited to our seasons."""
+    # Read just the wanted columns, then drop seasons before our cutoff.
     df = pd.read_csv(ARCHIVE / filename, usecols=columns)[columns]
     return df[df["season"] >= FIRST_SEASON].reset_index(drop=True)
 
 
 def extract():
     """Pull the needed fields out of each CSV into DataFrames (no merging yet)."""
+    # Load the player stat tables.
     advanced = load("Advanced.csv", ADVANCED_COLS)
     per_game = load("Player Per Game.csv", PER_GAME_COLS)
 
@@ -74,14 +78,17 @@ def extract():
     end_of_season = load("End of Season Teams.csv", END_OF_SEASON_COLS)
     all_nba = end_of_season[end_of_season["type"] == "All-NBA"].reset_index(drop=True)
 
+    # Load team records and compute win percentage from wins and losses.
     teams = load("Team Summaries.csv", TEAM_COLS)
     teams["win_pct"] = teams["w"] / (teams["w"] + teams["l"])
     teams = teams.drop(columns=["w", "l"])
 
+    # Hand back all four tables.
     return advanced, all_nba, per_game, teams
 
 
 if __name__ == "__main__":
+    # Quick check: load everything and print each table's size.
     advanced, all_nba, per_game, teams = extract()
     for name, df in [("advanced", advanced), ("all_nba", all_nba),
                      ("per_game", per_game), ("teams", teams)]:
