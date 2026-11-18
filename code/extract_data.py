@@ -63,6 +63,7 @@ TEAM_COLS = ["season", "team", "abbreviation", "w", "l"]
 
 def load(filename, columns):
     """Read only the wanted columns of one raw CSV, limited to our seasons."""
+    
     # Read just the wanted columns, then drop seasons before our cutoff.
     df = pd.read_csv(ARCHIVE / filename, usecols=columns)[columns]
     return df[df["season"] >= FIRST_SEASON].reset_index(drop=True)
