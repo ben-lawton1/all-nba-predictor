@@ -1,7 +1,8 @@
 """Train a Random Forest to predict All-NBA players from their stats.
 
-So far this script only sets up the plan: which columns are features, how the
-seasons are split into train / tune / test sets, and checks that both look right.
+It sets up the plan (which columns are features, how the seasons are split into
+train / tune / test sets), then trains a first Random Forest on the train set and
+scores it on the tune set, next to a simple baseline. The test set is not used yet.
 Everything it prints is also saved to report/model_log.txt.
 """
 
@@ -9,6 +10,7 @@ Everything it prints is also saved to report/model_log.txt.
 from pathlib import Path
 
 import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
 
 # Where the data is read from and where the log of printed output is saved.
 ROOT = Path(__file__).parent.parent
@@ -35,6 +37,17 @@ SPLITS = {
     "train": (1980, 2010),  # the model learns from these
     "tune": (2011, 2018),   # used to pick the model's settings
     "test": (2019, 2025),   # touched once at the end for the final score
+}
+
+# How many players each season's All-NBA teams have, and so how many we pick.
+TOP_N = 15
+
+# Settings for the first Random Forest (not tuned yet).
+FIRST_FOREST = {
+    "n_estimators": 300,         # number of trees
+    "class_weight": "balanced",  # only ~4% of rows are All-NBA, so weight them up
+    "random_state": 42,          # fixed so the result is reproducible
+    "n_jobs": -1,                # use all CPU cores
 }
 
 # Printed lines are collected here so they can be saved to the log file.
@@ -89,12 +102,51 @@ def check_splits(sets, total_rows):
         log(f"{name} set All-NBA per season: {sorted(int(n) for n in per_season.unique())}")
 
 
+def top_n_hits(part, scores):
+    """For each season, pick the TOP_N highest-scored players and count how many
+    really made All-NBA. Returns one hit count per season."""
+    # Attach the scores, sort best first, and keep each season's top picks.
+    scored = part.assign(score=scores).sort_values("score", ascending=False, kind="stable")
+    picks = scored.groupby("season").head(TOP_N)
+
+    # Count real All-NBA players among the picks, per season.
+    return picks.groupby("season")[LABEL].sum()
+
+
+def report_hits(name, hits):
+    """Log a method's hits per season and its overall hit rate."""
+    # One line with each season's hits, then the overall rate.
+    log(f"\n{name}")
+    log("  hits per season: " + ", ".join(f"{year}: {int(n)}/{TOP_N}" for year, n in hits.items()))
+    log(f"  hit rate: {hits.sum()} of {TOP_N * len(hits)} = {hits.sum() / (TOP_N * len(hits)):.1%}")
+
+
+def run_models(sets):
+    """Score a points-per-game baseline and the first Random Forest on the tune set."""
+    train, tune = sets["train"], sets["tune"]
+    log("\nScored on the tune set (2011-2018), top-15 hit rate per season:")
+
+    # Baseline: just pick the 15 highest scorers each season.
+    report_hits("Baseline: top 15 by points per game",
+                top_n_hits(tune, tune["pts_per_game"]))
+
+    # First Random Forest: learn from the train seasons, then give every tune
+    # player a probability of making All-NBA and pick the top 15 per season.
+    forest = RandomForestClassifier(**FIRST_FOREST)
+    forest.fit(train[FEATURES], train[LABEL])
+    probabilities = forest.predict_proba(tune[FEATURES])[:, 1]
+    report_hits("First Random Forest (untuned)",
+                top_n_hits(tune, pd.Series(probabilities, index=tune.index)))
+
+
 if __name__ == "__main__":
     # Load the data, split it by season, and run the checks.
     df = pd.read_csv(DATA)
     log(f"Loaded {len(df):,} rows from {DATA.name}\n")
     check_features(df)
-    check_splits(split_seasons(df), len(df))
+    sets = split_seasons(df)
+    check_splits(sets, len(df))
+    run_models(sets)
 
     # Save everything printed above to the log file.
     LOG_FILE.write_text("\n".join(log_lines) + "\n")
