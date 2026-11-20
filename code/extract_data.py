@@ -1,4 +1,4 @@
-"""Build our own clean dataset (CSV) from the raw files in archive/.
+"""Build our own clean dataset (CSV) from the raw files in data/source/.
 
 DECISION NOTES: what we extract from each raw file
 (Nothing is pulled yet; this is the plan. Column names are the raw CSV headers.)
@@ -45,8 +45,8 @@ from pathlib import Path
 
 import pandas as pd
 
-# Where the raw CSVs live, and the first season we keep.
-ARCHIVE = Path(__file__).parent.parent / "archive"
+# Where the raw source CSVs live, and the first season we keep.
+SOURCE = Path(__file__).parent.parent / "data" / "source"
 FIRST_SEASON = 1980
 
 # Columns to keep from each raw file (one list per file). season / player_id (and team for the
@@ -65,7 +65,7 @@ def load(filename, columns):
     """Read only the wanted columns of one raw CSV, limited to our seasons."""
     
     # Read just the wanted columns, then drop seasons before our cutoff.
-    df = pd.read_csv(ARCHIVE / filename, usecols=columns)[columns]
+    df = pd.read_csv(SOURCE / filename, usecols=columns)[columns]
     return df[df["season"] >= FIRST_SEASON].reset_index(drop=True)
 
 
