@@ -70,8 +70,7 @@ def plot_importances(table):
     order = table.iloc[::-1]
     fig, (left, right) = plt.subplots(1, 2, figsize=(12, 6.5), sharey=True)
     left.barh(order["Feature"], order["Built-in importance"], color="#c8102e")
-    right.barh(order["Feature"], order["Permutation importance"],
-               xerr=order["Permutation std"], color="#9aa5b1")
+    right.barh(order["Feature"], order["Permutation importance"], color="#9aa5b1")
 
     # Titles and labels, then save the figure.
     left.set_title("Built-in importance\n(share of the forest's splits)")
