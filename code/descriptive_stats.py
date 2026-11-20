@@ -165,6 +165,31 @@ def plot_all_nba_rate_by_win_pct(df):
     plt.close(fig)
 
 
+def plot_win_shares_vs_points(df):
+    """Graph 3: scatter of win shares vs points per game, colored by All-NBA."""
+    # Split the players into the two groups so we can color them separately.
+    rest = df[df["all_nba"] == 0]
+    all_nba = df[df["all_nba"] == 1]
+
+    # Draw everyone else first (faint, so overlap shows), then All-NBA on top.
+    fig, ax = plt.subplots(figsize=(9, 6.5))
+    ax.scatter(rest["pts_per_game"], rest["ws"], s=10, alpha=0.25,
+               color="#9aa5b1", label="Everyone else", linewidths=0)
+    ax.scatter(all_nba["pts_per_game"], all_nba["ws"], s=22, alpha=0.8,
+               color="#c8102e", label="All-NBA", linewidths=0)
+
+    # Labels and title, then save the figure.
+    ax.set_xlabel("Points per game")
+    ax.set_ylabel("Win shares (season total)")
+    ax.set_title("Win shares vs points per game: where All-NBA players sit (1980-2025)")
+    ax.legend(markerscale=2)
+    ax.spines[["top", "right"]].set_visible(False)
+    FIGURES.mkdir(parents=True, exist_ok=True)
+    fig.tight_layout()
+    fig.savefig(FIGURES / "win_shares_vs_points.png", dpi=150)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     # Load the dataset, then build and save each table.
     df = load_data()
@@ -173,3 +198,4 @@ if __name__ == "__main__":
     save_table(summary_stats_table(df), "summary_statistics")
     plot_per_game_comparison(df)
     plot_all_nba_rate_by_win_pct(df)
+    plot_win_shares_vs_points(df)
