@@ -13,8 +13,8 @@ import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 
 # Reuse the data, features, split, scoring and chosen settings from training.
-from train_model import (DATA, FEATURES, FIRST_FOREST, LABEL, LOG_FILE, SPLITS,
-                         TOP_N, split_seasons, top_n_hits)
+from train_model import (DATA, FEATURES, FIRST_FOREST, LABEL, SPLITS, TOP_N,
+                         replace_log_section, split_seasons, top_n_hits)
 
 # Where the markdown summary goes, and the heading for the log section.
 SUMMARY_MD = Path(__file__).parent.parent / "report" / "model-test.md"
@@ -60,9 +60,7 @@ def write_outputs(table, totals, rates, possible):
              text_table.to_string(), "",
              f"Baseline (top 15 by points per game): {int(totals.iloc[0])} of {possible} = {rates.iloc[0]}",
              f"Random Forest: {int(totals.iloc[1])} of {possible} = {rates.iloc[1]}"]
-    existing = LOG_FILE.read_text() if LOG_FILE.exists() else ""
-    kept = existing.split(LOG_HEADING)[0].rstrip("\n")
-    LOG_FILE.write_text(kept + "\n\n" + "\n".join(lines) + "\n")
+    replace_log_section(LOG_HEADING, lines)
 
     # Markdown summary with the same results as a table.
     md = ["# Final Test Results", "",
