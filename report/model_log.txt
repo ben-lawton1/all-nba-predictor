@@ -132,23 +132,6 @@ Best: 91 of 120 hits.
 Combinations within 2 hits of the best: 18 of 81
 Worst: 84 hits.
 
-=== Final test (2019-2025) ===
-Trained on 1980-2010, scored once on 2019-2025 (top-15 hit rate, 105 possible hits).
-Forest settings: {'n_estimators': 300, 'class_weight': 'balanced', 'random_state': 42, 'n_jobs': -1}
-
-       Baseline (top 15 by points) Random Forest
-Season                                          
-2019                         11/15         13/15
-2020                          8/15         12/15
-2021                          8/15         11/15
-2022                         13/15         13/15
-2023                         10/15         12/15
-2024                         11/15         14/15
-2025                          7/15         12/15
-
-Baseline (top 15 by points per game): 68 of 105 = 64.8%
-Random Forest: 87 of 105 = 82.9%
-
 === Feature importances ===
 Forest trained on 1980-2010; permutation importance scored on 2011-2018.
 
@@ -171,3 +154,20 @@ Forest trained on 1980-2010; permutation importance scored on 2011-2018.
 15     Three-point % (z)               0.0081                  0.0020           0.0041
 16      Field goal % (z)               0.0070                  0.0034           0.0032
 17          Games played               0.0054                  0.0089           0.0056
+
+=== Final test (2019-2025) ===
+Trained on 1980-2010, scored once on 2019-2025 (top-15 hit rate, 105 possible hits).
+Forest settings: Number of trees=300, Max depth=None, Min samples per leaf=1, Features per split=sqrt, Class weight=balanced, Random seed=42
+
+       Baseline (top 15 by points) Random Forest
+Season                                          
+2019                         11/15         13/15
+2020                          8/15         12/15
+2021                          8/15         11/15
+2022                         13/15         13/15
+2023                         10/15         12/15
+2024                         11/15         14/15
+2025                          7/15         12/15
+
+Baseline (top 15 by points per game): 68 of 105 = 64.8%
+Random Forest: 87 of 105 = 82.9%
