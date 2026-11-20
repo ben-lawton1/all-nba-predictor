@@ -1,0 +1,33 @@
+Loaded 14,916 rows from player_seasons_normalized.csv
+
+Features (18):
+  mp_per_game_z
+  fga_per_game_z
+  fg_percent_z
+  x3p_percent_z
+  trb_per_game_z
+  ast_per_game_z
+  stl_per_game_z
+  blk_per_game_z
+  tov_per_game_z
+  pts_per_game_z
+  ts_percent_z
+  win_pct
+  per
+  ws
+  bpm
+  vorp
+  usg_percent
+  g
+All features present: True
+Blank feature values: 0
+Label columns used as features (should be none): []
+
+Split (by season):
+  train 1980-2010 (31 seasons): 9,420 rows, 420 All-NBA (4.5%)
+  tune  2011-2018 (8 seasons): 2,860 rows, 120 All-NBA (4.2%)
+  test  2019-2025 (7 seasons): 2,636 rows, 105 All-NBA (4.0%)
+Rows used: 14,916 of 14,916
+Seasons shared between sets (should be none): []
+tune set All-NBA per season: [15]
+test set All-NBA per season: [15]
