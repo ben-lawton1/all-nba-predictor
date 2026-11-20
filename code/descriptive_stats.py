@@ -1,8 +1,11 @@
 """Descriptive statistics: tables and graphs that give an overview of the dataset."""
 
-# Imports: file paths and tables (DataFrames).
+# Imports: file paths, tables (DataFrames) and graphs (matplotlib).
 from pathlib import Path
 
+import matplotlib
+matplotlib.use("Agg")  # draw to image files, no display needed
+import matplotlib.pyplot as plt
 import pandas as pd
 
 # Where the normalized dataset is read from, and where tables and graphs go.
@@ -22,6 +25,19 @@ MAIN_STATS = ["g", "mp_per_game", "pts_per_game", "trb_per_game",
               "ast_per_game", "stl_per_game", "blk_per_game", "tov_per_game",
               "fga_per_game", "fg_percent", "x3p_percent", "ts_percent",
               "usg_percent", "per", "ws", "bpm", "vorp", "win_pct"]
+
+# The stats shown in graph 1: column -> (label, multiplier for display).
+# True shooting % is stored as a fraction, so it is shown x100 as a percent.
+GRAPH_STATS = {
+    "pts_per_game": ("Points per game", 1),
+    "trb_per_game": ("Rebounds per game", 1),
+    "ast_per_game": ("Assists per game", 1),
+    "ts_percent": ("True shooting %", 100),
+    "tov_per_game": ("Turnovers per game", 1),
+    "stl_per_game": ("Steals per game", 1),
+    "blk_per_game": ("Blocks per game", 1),
+    "fga_per_game": ("Shot attempts per game", 1),
+}
 
 
 def overview_table(df):
@@ -87,9 +103,38 @@ def save_table(table, name):
     print(f"\n{name}\n{table.to_string(index=False)}")
 
 
+def plot_per_game_comparison(df):
+    """Graph 1: side-by-side bars of average stats, All-NBA vs everyone else."""
+    # Average each stat within each group (0 = everyone else, 1 = All-NBA).
+    means = df.groupby("all_nba")[list(GRAPH_STATS)].mean()
+
+    # One small panel per stat, since the stats are on very different scales.
+    fig, axes = plt.subplots(2, 4, figsize=(12, 6.5))
+    for ax, (col, (label, scale)) in zip(axes.flat, GRAPH_STATS.items()):
+        # Two bars per panel: everyone else (gray) and All-NBA (red).
+        values = [means.loc[0, col] * scale, means.loc[1, col] * scale]
+        bars = ax.bar(["Everyone\nelse", "All-NBA"], values,
+                      color=["#9aa5b1", "#c8102e"], width=0.6)
+        ax.bar_label(bars, fmt="%.1f", padding=3, fontsize=10)
+
+        # Title each panel and leave headroom for the value labels.
+        ax.set_title(label, fontsize=11)
+        ax.set_ylim(0, max(values) * 1.15)
+        ax.spines[["top", "right"]].set_visible(False)
+
+    # Overall title, then save the figure.
+    fig.suptitle("Average per-game stats: All-NBA players vs everyone else (1980-2025)",
+                 fontsize=13)
+    FIGURES.mkdir(parents=True, exist_ok=True)
+    fig.tight_layout()
+    fig.savefig(FIGURES / "per_game_all_nba_vs_rest.png", dpi=150)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     # Load the dataset, then build and save each table.
     df = load_data()
     save_table(overview_table(df), "dataset_overview")
     save_table(group_means_table(df), "all_nba_vs_rest_means")
     save_table(summary_stats_table(df), "summary_statistics")
+    plot_per_game_comparison(df)
