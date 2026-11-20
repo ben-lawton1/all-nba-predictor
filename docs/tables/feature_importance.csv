@@ -1,0 +1,19 @@
+Feature,Built-in importance,Permutation importance,Permutation std
+PER,0.1689,0.1561,0.0232
+VORP,0.1621,0.0339,0.0262
+Win shares,0.1619,0.0865,0.0316
+Points per game (z),0.1098,0.0482,0.0217
+Box plus/minus,0.1016,0.0258,0.028
+Minutes per game (z),0.0842,0.0597,0.0241
+Turnovers (z),0.0451,0.048,0.0189
+Shot attempts (z),0.0343,0.0022,0.0107
+Usage %,0.0284,0.0139,0.0122
+Team win %,0.0183,0.0937,0.0157
+Rebounds (z),0.017,0.0176,0.0083
+Assists (z),0.0162,0.0103,0.0062
+True shooting % (z),0.0114,0.0002,0.0056
+Blocks (z),0.0107,0.0077,0.0051
+Steals (z),0.0096,0.0035,0.0049
+Three-point % (z),0.0081,0.002,0.0041
+Field goal % (z),0.007,0.0034,0.0032
+Games played,0.0054,0.0089,0.0056
