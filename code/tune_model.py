@@ -47,7 +47,9 @@ def run_grid(train, tune):
 
         # Score: how many of each season's top 15 really made All-NBA.
         hits = top_n_hits(tune, pd.Series(probabilities, index=tune.index))
-        rows.append({**settings, "hits": int(hits.sum()),
+        # Show "no depth limit" as the word None (a blank would read as NaN).
+        shown = {**settings, "max_depth": str(settings["max_depth"])}
+        rows.append({**shown, "hits": int(hits.sum()),
                      "possible": TOP_N * len(hits),
                      "hit_rate": hits.sum() / (TOP_N * len(hits))})
 
