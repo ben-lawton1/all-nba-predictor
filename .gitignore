@@ -3,3 +3,5 @@ __pycache__/
 
 # No need to track the archive folder; large & and we can only track cleaned up versions
 archive/
+
+TODO.md
