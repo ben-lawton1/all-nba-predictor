@@ -131,6 +131,40 @@ def plot_per_game_comparison(df):
     plt.close(fig)
 
 
+def plot_all_nba_rate_by_win_pct(df):
+    """Graph 2: share of players who made All-NBA, grouped by their team's win %."""
+    # Group every player-season into a bucket by the team's win percentage.
+    edges = [0, 0.3, 0.4, 0.5, 0.6, 0.7, 1.01]
+    labels = ["Under .300", ".300-.399", ".400-.499", ".500-.599",
+              ".600-.699", ".700+"]
+    buckets = pd.cut(df["win_pct"], bins=edges, labels=labels, right=False)
+
+    # For each bucket: how many players, how many made All-NBA, and the rate.
+    grouped = df.groupby(buckets, observed=True)["all_nba"].agg(["sum", "size"])
+    rate = 100 * grouped["sum"] / grouped["size"]
+
+    # Draw one bar per bucket, with the rate printed on top.
+    fig, ax = plt.subplots(figsize=(9, 5.5))
+    bars = ax.bar(labels, rate, color="#c8102e", width=0.65)
+    ax.bar_label(bars, fmt="%.1f%%", padding=3, fontsize=10)
+
+    # Under each bucket's name, show how many All-NBA players out of how many.
+    ax.set_xticks(range(len(labels)))
+    ax.set_xticklabels([f"{name}\n{int(n)} of {int(t):,}"
+                        for name, n, t in zip(labels, grouped["sum"], grouped["size"])])
+
+    # Labels and title, then save the figure.
+    ax.set_xlabel("Team win % (All-NBA players / all players in that bucket)")
+    ax.set_ylabel("Players who made All-NBA (%)")
+    ax.set_title("Players on winning teams are far more likely to make All-NBA (1980-2025)")
+    ax.set_ylim(0, rate.max() * 1.15)
+    ax.spines[["top", "right"]].set_visible(False)
+    FIGURES.mkdir(parents=True, exist_ok=True)
+    fig.tight_layout()
+    fig.savefig(FIGURES / "all_nba_rate_by_win_pct.png", dpi=150)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     # Load the dataset, then build and save each table.
     df = load_data()
@@ -138,3 +172,4 @@ if __name__ == "__main__":
     save_table(group_means_table(df), "all_nba_vs_rest_means")
     save_table(summary_stats_table(df), "summary_statistics")
     plot_per_game_comparison(df)
+    plot_all_nba_rate_by_win_pct(df)
