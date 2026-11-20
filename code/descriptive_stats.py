@@ -57,6 +57,29 @@ def group_means_table(df):
     return means.reset_index()
 
 
+def summary_stats_table(df):
+    """Mean, median, mode, range and spread of each main stat across all rows."""
+    # Build one row of summary numbers per stat.
+    rows = []
+    for stat in MAIN_STATS:
+        values = df[stat].dropna()
+        rows.append({
+            "Stat": stat,
+            "Count": len(values),
+            "Mean": values.mean(),
+            "Median": values.median(),
+            # Mode is the most common value; if tied we keep the smallest.
+            "Mode": values.round(2).mode().iloc[0],
+            "Min": values.min(),
+            "Max": values.max(),
+            "Range": values.max() - values.min(),
+            "Std dev": values.std(),
+        })
+
+    # Round for readability.
+    return pd.DataFrame(rows).round(2)
+
+
 def save_table(table, name):
     """Save a table as a CSV in docs/tables/ and print it."""
     TABLES.mkdir(parents=True, exist_ok=True)
@@ -69,3 +92,4 @@ if __name__ == "__main__":
     df = load_data()
     save_table(overview_table(df), "dataset_overview")
     save_table(group_means_table(df), "all_nba_vs_rest_means")
+    save_table(summary_stats_table(df), "summary_statistics")
