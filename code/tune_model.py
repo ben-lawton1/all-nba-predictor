@@ -14,7 +14,7 @@ import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 
 # Reuse the data, feature list, split and scoring from the training script.
-from train_model import (DATA, FEATURES, LABEL, LOG_FILE, TOP_N,
+from train_model import (DATA, FEATURES, LABEL, TOP_N, replace_log_section,
                          split_seasons, top_n_hits)
 
 # Where the full results table is saved, and the heading for the log section.
@@ -75,11 +75,8 @@ def format_results(results):
 
 
 def save_log_section(lines):
-    """Add (or replace) the tuning section at the end of the model log."""
-    # Keep whatever the training script wrote, minus any older tuning section.
-    existing = LOG_FILE.read_text() if LOG_FILE.exists() else ""
-    kept = existing.split(LOG_HEADING)[0].rstrip("\n")
-    LOG_FILE.write_text(kept + "\n\n" + "\n".join(lines) + "\n")
+    """Add (or replace) the tuning section in the model log."""
+    replace_log_section(LOG_HEADING, lines)
 
 
 if __name__ == "__main__":

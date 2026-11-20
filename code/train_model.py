@@ -7,6 +7,7 @@ Everything it prints is also saved to report/model_log.txt.
 """
 
 # Imports: file paths and tables (DataFrames).
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -58,6 +59,18 @@ def log(text=""):
     """Print a line and remember it for the log file."""
     print(text)
     log_lines.append(str(text))
+
+
+def replace_log_section(heading, lines):
+    """Add or replace one titled section in the log, leaving other sections alone."""
+    # Split the existing log into its "=== heading ===" sections.
+    existing = LOG_FILE.read_text() if LOG_FILE.exists() else ""
+    parts = re.split(r"(?m)^(?==== )", existing)
+    kept = [part for part in parts if part.strip() and not part.startswith(heading)]
+
+    # Put the new section at the end, with a blank line between sections.
+    kept.append("\n".join(lines) + "\n")
+    LOG_FILE.write_text("\n".join(part.rstrip("\n") + "\n" for part in kept))
 
 
 def split_seasons(df):
