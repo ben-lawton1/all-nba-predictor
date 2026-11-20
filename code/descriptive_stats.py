@@ -17,7 +17,55 @@ def load_data():
     return pd.read_csv(DATA)
 
 
+# The main stats we compare between All-NBA and non-All-NBA players.
+MAIN_STATS = ["g", "mp_per_game", "pts_per_game", "trb_per_game",
+              "ast_per_game", "stl_per_game", "blk_per_game", "tov_per_game",
+              "fga_per_game", "fg_percent", "x3p_percent", "ts_percent",
+              "usg_percent", "per", "ws", "bpm", "vorp", "win_pct"]
+
+
+def overview_table(df):
+    """Count the rows, players, seasons and All-NBA selections in the dataset."""
+    # Collect the headline counts into one small two-column table.
+    all_nba = int(df["all_nba"].sum())
+    rows = {
+        "Player-season rows": len(df),
+        "Unique players": df["player_id"].nunique(),
+        "Seasons covered": df["season"].nunique(),
+        "First season": df["season"].min(),
+        "Last season": df["season"].max(),
+        "All-NBA rows": all_nba,
+        "Non-All-NBA rows": len(df) - all_nba,
+        "All-NBA share of rows (%)": round(100 * all_nba / len(df), 1),
+        "Average rows per season": round(len(df) / df["season"].nunique(), 1),
+    }
+    # Keep values as plain text so whole numbers do not print as 14916.0.
+    return pd.DataFrame({"Metric": list(rows.keys()),
+                         "Value": [str(v) for v in rows.values()]})
+
+
+def group_means_table(df):
+    """Average each main stat for non-All-NBA players and for All-NBA players."""
+    # Average every main stat within each group (blanks are skipped).
+    means = df.groupby("all_nba")[MAIN_STATS].mean().T
+    means.columns = ["Non-All-NBA mean", "All-NBA mean"]
+
+    # Add the gap between the two groups, then round for readability.
+    means["Difference"] = means["All-NBA mean"] - means["Non-All-NBA mean"]
+    means = means.round(2)
+    means.index.name = "Stat"
+    return means.reset_index()
+
+
+def save_table(table, name):
+    """Save a table as a CSV in docs/tables/ and print it."""
+    TABLES.mkdir(parents=True, exist_ok=True)
+    table.to_csv(TABLES / f"{name}.csv", index=False)
+    print(f"\n{name}\n{table.to_string(index=False)}")
+
+
 if __name__ == "__main__":
-    # Load the dataset; the tables and graphs get added here step by step.
+    # Load the dataset, then build and save each table.
     df = load_data()
-    print(f"loaded {len(df)} rows")
+    save_table(overview_table(df), "dataset_overview")
+    save_table(group_means_table(df), "all_nba_vs_rest_means")
