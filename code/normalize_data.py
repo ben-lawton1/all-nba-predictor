@@ -36,6 +36,11 @@ def normalize(df):
 
     # Step 2: z-score for true shooting %, within each season.
     df = add_z_scores(df, ADVANCED_STATS)
+
+    # Step 3: players who never attempted a three have no 3P% (blank). Give
+    # them a z-score of 0, i.e. exactly the league average, so the model can
+    # use every row without treating "no threes" as good or bad.
+    df["x3p_percent_z"] = df["x3p_percent_z"].fillna(0)
     return df
 
 
