@@ -190,6 +190,40 @@ def plot_win_shares_vs_points(df):
     plt.close(fig)
 
 
+def plot_ts_percent_by_season(df):
+    """Graph 4: average true shooting % of players in each season."""
+    # Average true shooting % per season, shown as a percent.
+    by_season = 100 * df.groupby("season")["ts_percent"].mean()
+
+    # Draw the trend as a line.
+    fig, ax = plt.subplots(figsize=(10, 5.5))
+    ax.plot(by_season.index, by_season.values, color="#c8102e",
+            linewidth=2, marker="o", markersize=4)
+
+    # Label the lowest season and the latest one so the swing is easy to read.
+    low_year = by_season.idxmin()
+    last_year = by_season.index.max()
+    ax.set_ylim(bottom=by_season.min() - 1)  # room under the lowest label
+    ax.set_xlim(right=last_year + 6)  # room to the right of the latest label
+    ax.set_xticks(range(1980, last_year, 10))  # no tick in the empty space
+    ax.annotate(f"{by_season[low_year]:.1f}% ({low_year})",
+                (low_year, by_season[low_year]), textcoords="offset points",
+                xytext=(0, -18), ha="center", fontsize=10)
+    ax.annotate(f"{by_season[last_year]:.1f}% ({last_year})",
+                (last_year, by_season[last_year]), textcoords="offset points",
+                xytext=(8, -3), ha="left", fontsize=10)
+
+    # Labels and title, then save the figure.
+    ax.set_xlabel("Season")
+    ax.set_ylabel("Average true shooting % (%)")
+    ax.set_title("League-average true shooting % by season (1980-2025)")
+    ax.spines[["top", "right"]].set_visible(False)
+    FIGURES.mkdir(parents=True, exist_ok=True)
+    fig.tight_layout()
+    fig.savefig(FIGURES / "ts_percent_by_season.png", dpi=150)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     # Load the dataset, then build and save each table.
     df = load_data()
@@ -199,3 +233,4 @@ if __name__ == "__main__":
     plot_per_game_comparison(df)
     plot_all_nba_rate_by_win_pct(df)
     plot_win_shares_vs_points(df)
+    plot_ts_percent_by_season(df)
