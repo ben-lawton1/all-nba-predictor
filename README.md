@@ -38,20 +38,14 @@ The model data has 14,916 player-seasons, 645 of them All-NBA
 
 # How to Run
 
-Everything runs in Docker, so nothing needs installing on your machine. From the repo root:
+Everything runs in Docker, so nothing needs installing on your machine. The `Dockerfile` installs the pinned libraries from `requirements.txt` (a `pip freeze` of the environment) and runs every step in order. From the repo root:
 
 ```bash
-docker run --rm -v "$PWD":/w -w /w/code python:3.12-slim sh -c "
-  pip install -q pandas scikit-learn matplotlib &&
-  python build_dataset.py && python clean_data.py && python normalize_data.py &&
-  python descriptive_stats.py &&
-  python train_model.py && python tune_model.py &&
-  python feature_importance.py && python evaluate_model.py &&
-  chown -R $(id -u):$(id -g) /w"
+docker build -t allnba .
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/app allnba
 ```
 
-Run the scripts in this order: 
-`train_model.py` restarts the model log, and the later scripts add their sections to it. 
+The second command mounts the repo, so the results land in your `data/`, `docs/` and `report/` folders. The tuning step trains 81 forests and takes a few minutes. The scripts must run in the order below: `train_model.py` restarts the model log, and the later scripts add their sections to it.
 
 | Script | What it does | Output |
 |---|---|---|
