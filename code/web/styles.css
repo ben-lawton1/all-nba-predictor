@@ -159,7 +159,7 @@ tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
 .results-notes { margin-top: var(--space-2); }
 .results-notes p { margin: 0; }
 
-@media (max-width: 800px) {
+@media (max-width: 1060px) {
   .results { grid-template-columns: 1fr; }
 }
 
@@ -183,6 +183,51 @@ tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
 @media (prefers-reduced-motion: reduce) {
   .stat, .panel { transition: none; }
   .stat:hover, .panel:hover { transform: none !important; }
+}
+
+/* Sidebar: fixed list of section links down the left side */
+html { scroll-behavior: smooth; }
+body { display: grid; grid-template-columns: 220px minmax(0, 1fr); }
+.content { min-width: 0; }
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow: auto;
+  padding: var(--space-4) var(--space-2);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+.sidebar ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+
+.sidebar a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: var(--space-1);
+  color: var(--text-muted);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sidebar a:hover { color: var(--text); background: rgba(255, 77, 99, 0.12); }
+
+/* Leave a little room above a section after jumping to it */
+.page-header, .section-title { scroll-margin-top: var(--space-3); }
+
+/* Narrow screens: the sidebar becomes a scrolling bar across the top */
+@media (max-width: 900px) {
+  body { display: block; }
+  .sidebar { z-index: 1; height: auto; padding: var(--space-1); border-right: 0; border-bottom: 1px solid var(--border); }
+  .sidebar ul { display: flex; }
+  .page-header, .section-title { scroll-margin-top: 80px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 /* Accessibility: visible keyboard focus */

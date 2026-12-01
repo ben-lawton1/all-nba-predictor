@@ -12,277 +12,291 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Page header: title and short description -->
-  <header class="page-header">
-    <h1>All-NBA Team Predictor</h1>
-    <p><strong>Every year, voters choose the league's top 15 players for the All-NBA teams. But can pure player statistics predict which players are most likely to make one?</strong></p>
-  </header>
+  <!-- Sidebar: jump links to each main section -->
+  <nav class="sidebar" aria-label="Sections">
+    <ul>
+      <li><a href="#top">Overview</a></li>
+      <li><a href="#summary-title">Model Results</a></li>
+      <li><a href="#why-title">What?</a></li>
+      <li><a href="#dataset-title">Data &amp; Training</a></li>
+      <li><a href="#final-title">Final Results</a></li>
+      <li><a href="#findings-title">Other Findings</a></li>
+    </ul>
+  </nav>
 
-  <main class="page">
-    <!-- Headline numbers: the model, its score and the baseline's score -->
-    <section class="summary" aria-labelledby="summary-title">
-      <h2 class="section-title" id="summary-title">Model Result Summary</h2>
-      <div class="stats">
-        <article class="stat">
-          <h3 class="stat-label">Model</h3>
-          <p class="stat-value">Random Forest</p>
-          <p class="stat-note">300 trees, 18 features, trained on 1980-2010</p>
-        </article>
-        <article class="stat">
-          <h3 class="stat-label">Model score</h3>
-          <p class="stat-value stat-value-accent">82.9%</p>
-          <p class="stat-note">87 of 105 picks correct, 2019-2025</p>
-        </article>
-        <article class="stat">
-          <h3 class="stat-label">Baseline score</h3>
-          <p class="stat-value">64.8%</p>
-          <p class="stat-note">68 of 105, picking the top 15 scorers</p>
-        </article>
-      </div>
-    </section>
+  <div class="content">
+    <!-- Page header: title and short description -->
+    <header class="page-header" id="top">
+      <h1>All-NBA Team Predictor</h1>
+      <p><strong>Every year, voters choose the league's top 15 players for the All-NBA teams. But can pure player statistics predict which players are most likely to make one?</strong></p>
+    </header>
 
-    <!-- Why: the main question and the four supporting questions -->
-    <section aria-labelledby="why-title">
-      <h2 class="section-title" id="why-title">Why?</h2>
-      <div class="panel panel-auto">
-        <h3 class="stat-label">Main question</h3>
-        <p class="question-main">Can we predict which 15 players will make the All-NBA teams from their statistics?</p>
-        <h3 class="stat-label">Supporting questions</h3>
-        <ol class="question-list">
-          <li>Which stats separate All-NBA players from everyone else?</li>
-          <li>Do All-NBA players come from winning teams?</li>
-          <li>Are strong stats alone enough to make an All-NBA team?</li>
-          <li>Has league-wide shooting efficiency changed over time?</li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Dataset: where it came from, what it holds and what we pulled from it -->
-    <section aria-labelledby="dataset-title">
-      <h2 class="section-title" id="dataset-title">Dataset Summary</h2>
-      <div class="panel panel-auto" data-tabs>
-        <!-- Tab buttons: one per topic -->
-        <div class="tab-list" role="tablist" aria-labelledby="dataset-title">
-          <button type="button" role="tab" class="tab" id="tab-dataset" aria-controls="panel-dataset" aria-selected="true">The Dataset</button>
-          <button type="button" role="tab" class="tab" id="tab-cleaning" aria-controls="panel-cleaning" aria-selected="false" tabindex="-1">Cleaning the Data</button>
-          <button type="button" role="tab" class="tab" id="tab-training" aria-controls="panel-training" aria-selected="false" tabindex="-1">Training the Model</button>
-        </div>
-
-        <!-- Tab panels: only the selected one is shown -->
-        <div role="tabpanel" id="panel-dataset" aria-labelledby="tab-dataset" tabindex="0">
-          <p class="panel-text">Our data comes from Kaggle: NBA player and team statistics, season by season, going back to 1947. We extracted the stats we need from four of its CSV files.</p>
-          <div class="table-wrap">
-            <table class="text-table">
-              <thead>
-                <tr>
-                  <th scope="col">File</th>
-                  <th scope="col">What it holds</th>
-                  <th scope="col">Stats extracted</th>
-                </tr>
-              </thead>
-              <tbody>
-              <tr>
-                <th scope="row">Advanced.csv</th>
-                <td>Advanced player metrics</td>
-                <td>Season, player ID, player name, team, games played, usage percentage, value over replacement player, player efficiency rating, win shares, box plus/minus, true shooting percentage</td>
-              </tr>
-              <tr>
-                <th scope="row">Player Per Game.csv</th>
-                <td>Per-game player stats</td>
-                <td>Season, player ID, player name, team, position, games played, and per game: minutes, field goal attempts, field goal percentage, three-point percentage, total rebounds, assists, steals, blocks, turnovers, points</td>
-              </tr>
-              <tr>
-                <th scope="row">Team Summaries.csv</th>
-                <td>Team records, used for win %</td>
-                <td>Season, team name, team abbreviation, wins, losses</td>
-              </tr>
-              <tr>
-                <th scope="row">End of Season Teams.csv</th>
-                <td>All-NBA selections, our label</td>
-                <td>Season, award type, team number (first, second or third), player name, player ID</td>
-              </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-        <div role="tabpanel" id="panel-cleaning" aria-labelledby="tab-cleaning" tabindex="0" hidden>
-          <!-- Key numbers from cleaning and normalizing -->
-          <div class="stats stats-inset">
-            <article class="stat">
-              <h3 class="stat-label">Rows after merging</h3>
-              <p class="stat-value">19,968</p>
-              <p class="stat-note">One per player-season, 1980-2025</p>
-            </article>
-            <article class="stat">
-              <h3 class="stat-label">Rows after cleaning</h3>
-              <p class="stat-value">14,916</p>
-              <p class="stat-note">5,052 removed; 2,561 players remain</p>
-            </article>
-            <article class="stat">
-              <h3 class="stat-label">All-NBA rows</h3>
-              <p class="stat-value">645</p>
-              <p class="stat-note">All kept; share rose from 3.2% to 4.3%</p>
-            </article>
-            <article class="stat">
-              <h3 class="stat-label">Columns</h3>
-              <p class="stat-value">25 → 36</p>
-              <p class="stat-note">11 z-score columns added</p>
-            </article>
-          </div>
-
-          <!-- The steps, in the order they run -->
-          <ol class="step-list">
-            <li><strong>Merged the files.</strong> Joined the player and team tables into one row per player per season, covering 1980 through 2025. We left out 2026 because it has no All-NBA results yet.</li>
-            <li><strong>Handled traded players.</strong> Kept each traded player's combined season row, using the win percentage of the team they played the most games for.</li>
-            <li><strong>Added the label.</strong> Marked each row 1 if the player made an All-NBA team that season and 0 if not.</li>
-            <li><strong>Removed noise.</strong> Dropped players with both fewer than 40 games and fewer than 20 minutes per game. No All-NBA player was removed.</li>
-            <li><strong>Normalized by season.</strong> Turned 11 stats (10 per-game stats and true shooting percentage) into z-scores: how far above or below that season's average a player was, in standard deviations. This lets different eras be compared.</li>
-            <li><strong>Filled blanks.</strong> 1,256 player-seasons had no three-point percentage because no three was attempted. Their z-score was set to 0, the league average.</li>
-          </ol>
-        </div>
-        <div role="tabpanel" id="panel-training" aria-labelledby="tab-training" tabindex="0" hidden>
-          <!-- Why this model -->
-          <section class="block">
-            <h3 class="block-title">Why a Random Forest</h3>
-            <p>It combines many decision trees, so it can pick up patterns where several stats matter together. It copes well with stats that overlap, gives each player a probability we can rank, and shows which stats it relied on.</p>
-          </section>
-
-          <!-- Starting settings -->
-          <section class="block">
-            <h3 class="block-title">Starting configuration</h3>
-            <p>The model looks at 18 stats for each player-season and started with these settings.</p>
-              <div class="table-wrap">
-                <table class="text-table">
-                  <thead>
-                    <tr><th scope="col">Setting</th><th scope="col">Starting value</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><th scope="row">Number of trees</th><td>300</td></tr>
-                    <tr><th scope="row">Tree depth</th><td>No limit</td></tr>
-                    <tr><th scope="row">Smallest final group</th><td>1 player</td></tr>
-                    <tr><th scope="row">Stats considered at each split</th><td>About 4 of 18</td></tr>
-                    <tr><th scope="row">Class weighting</th><td>All-NBA players weighted up, since they are about 4% of rows</td></tr>
-                  </tbody>
-                </table>
-              </div>
-          </section>
-
-          <!-- How the seasons were divided and how the model learns -->
-          <section class="block">
-            <h3 class="block-title">How it was trained</h3>
-            <p>We split the data by season, so the model is always judged on years it has not learned from.</p>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr><th scope="col">Set</th><th scope="col">Seasons</th><th scope="col">Player-seasons</th><th scope="col">All-NBA</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><th scope="row">Train</th><td>1980-2010</td><td>9,420</td><td>420</td></tr>
-                    <tr><th scope="row">Tune</th><td>2011-2018</td><td>2,860</td><td>120</td></tr>
-                    <tr><th scope="row">Test</th><td>2019-2025</td><td>2,636</td><td>105</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            <ol class="step-list">
-              <li>Each tree studies past players and learns a series of yes-or-no questions about their stats that separate All-NBA players from everyone else.</li>
-              <li>For a new player, every tree gives its answer, and together they produce a probability of making All-NBA.</li>
-              <li>In each season, the 15 players with the highest probability are the prediction.</li>
-            </ol>
-          </section>
-
-          <!-- Tuning outcome -->
-          <section class="block">
-            <h3 class="block-title">Tuning</h3>
-            <p>Before testing, we tried 81 combinations of four settings (number of trees, tree depth, smallest final group and stats per split) on the 2011-2018 seasons. The best score was 91 of 120 (75.8%), the same as our starting settings, so <strong>tuning made no difference</strong> and we kept the original configuration.</p>
-            <p>Scores only ranged from 84 to 91. The one clear pattern was that very shallow trees did worse.</p>
-          </section>
-        </div>
-      </div>
-    </section>
-
-    <!-- Final results: accuracy cards beside the feature importance graph -->
-    <section aria-labelledby="final-title">
-      <h2 class="section-title" id="final-title">Final Results &amp; Feature Importance</h2>
-      <div class="results">
-        <div class="results-scores">
+    <main class="page">
+      <!-- Headline numbers: the model, its score and the baseline's score -->
+      <section class="summary" aria-labelledby="summary-title">
+        <h2 class="section-title" id="summary-title">Model Result Summary</h2>
+        <div class="stats">
           <article class="stat">
-            <h3 class="stat-label">Random Forest accuracy</h3>
+            <h3 class="stat-label">Model</h3>
+            <p class="stat-value">Random Forest</p>
+            <p class="stat-note">300 trees, 18 features, trained on 1980-2010</p>
+          </article>
+          <article class="stat">
+            <h3 class="stat-label">Model score</h3>
             <p class="stat-value stat-value-accent">82.9%</p>
             <p class="stat-note">87 of 105 picks correct, 2019-2025</p>
           </article>
           <article class="stat">
-            <h3 class="stat-label">Baseline accuracy</h3>
+            <h3 class="stat-label">Baseline score</h3>
             <p class="stat-value">64.8%</p>
             <p class="stat-note">68 of 105, picking the top 15 scorers</p>
           </article>
-          <article class="stat">
-            <h3 class="stat-label">Improvement</h3>
-            <p class="stat-value">+19 picks</p>
-            <p class="stat-note">18.1 points more accurate than the baseline</p>
+        </div>
+      </section>
+
+      <!-- What: the main question and the four supporting questions -->
+      <section aria-labelledby="why-title">
+        <h2 class="section-title" id="why-title">What?</h2>
+        <div class="panel panel-auto">
+          <h3 class="stat-label">Main question</h3>
+          <p class="question-main">Can we predict which 15 players will make the All-NBA teams from their statistics?</p>
+          <h3 class="stat-label">Supporting questions</h3>
+          <ol class="question-list">
+            <li>Which stats separate All-NBA players from everyone else?</li>
+            <li>Do All-NBA players come from winning teams?</li>
+            <li>Are strong stats alone enough to make an All-NBA team?</li>
+            <li>Has league-wide shooting efficiency changed over time?</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Dataset: where it came from, what it holds and what we pulled from it -->
+      <section aria-labelledby="dataset-title">
+        <h2 class="section-title" id="dataset-title">Dataset Summary</h2>
+        <div class="panel panel-auto" data-tabs>
+          <!-- Tab buttons: one per topic -->
+          <div class="tab-list" role="tablist" aria-labelledby="dataset-title">
+            <button type="button" role="tab" class="tab" id="tab-dataset" aria-controls="panel-dataset" aria-selected="true">The Dataset</button>
+            <button type="button" role="tab" class="tab" id="tab-cleaning" aria-controls="panel-cleaning" aria-selected="false" tabindex="-1">Cleaning the Data</button>
+            <button type="button" role="tab" class="tab" id="tab-training" aria-controls="panel-training" aria-selected="false" tabindex="-1">Training the Model</button>
+          </div>
+
+          <!-- Tab panels: only the selected one is shown -->
+          <div role="tabpanel" id="panel-dataset" aria-labelledby="tab-dataset" tabindex="0">
+            <p class="panel-text">Our data comes from Kaggle: NBA player and team statistics, season by season, going back to 1947. We extracted the stats we need from four of its CSV files.</p>
+            <div class="table-wrap">
+              <table class="text-table">
+                <thead>
+                  <tr>
+                    <th scope="col">File</th>
+                    <th scope="col">What it holds</th>
+                    <th scope="col">Stats extracted</th>
+                  </tr>
+                </thead>
+                <tbody>
+                <tr>
+                  <th scope="row">Advanced.csv</th>
+                  <td>Advanced player metrics</td>
+                  <td>Season, player ID, player name, team, games played, usage percentage, value over replacement player, player efficiency rating, win shares, box plus/minus, true shooting percentage</td>
+                </tr>
+                <tr>
+                  <th scope="row">Player Per Game.csv</th>
+                  <td>Per-game player stats</td>
+                  <td>Season, player ID, player name, team, position, games played, and per game: minutes, field goal attempts, field goal percentage, three-point percentage, total rebounds, assists, steals, blocks, turnovers, points</td>
+                </tr>
+                <tr>
+                  <th scope="row">Team Summaries.csv</th>
+                  <td>Team records, used for win %</td>
+                  <td>Season, team name, team abbreviation, wins, losses</td>
+                </tr>
+                <tr>
+                  <th scope="row">End of Season Teams.csv</th>
+                  <td>All-NBA selections, our label</td>
+                  <td>Season, award type, team number (first, second or third), player name, player ID</td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div role="tabpanel" id="panel-cleaning" aria-labelledby="tab-cleaning" tabindex="0" hidden>
+            <!-- Key numbers from cleaning and normalizing -->
+            <div class="stats stats-inset">
+              <article class="stat">
+                <h3 class="stat-label">Rows after merging</h3>
+                <p class="stat-value">19,968</p>
+                <p class="stat-note">One per player-season, 1980-2025</p>
+              </article>
+              <article class="stat">
+                <h3 class="stat-label">Rows after cleaning</h3>
+                <p class="stat-value">14,916</p>
+                <p class="stat-note">5,052 removed; 2,561 players remain</p>
+              </article>
+              <article class="stat">
+                <h3 class="stat-label">All-NBA rows</h3>
+                <p class="stat-value">645</p>
+                <p class="stat-note">All kept; share rose from 3.2% to 4.3%</p>
+              </article>
+              <article class="stat">
+                <h3 class="stat-label">Columns</h3>
+                <p class="stat-value">25 → 36</p>
+                <p class="stat-note">11 z-score columns added</p>
+              </article>
+            </div>
+
+            <!-- The steps, in the order they run -->
+            <ol class="step-list">
+              <li><strong>Merged the files.</strong> Joined the player and team tables into one row per player per season, covering 1980 through 2025. We left out 2026 because it has no All-NBA results yet.</li>
+              <li><strong>Handled traded players.</strong> Kept each traded player's combined season row, using the win percentage of the team they played the most games for.</li>
+              <li><strong>Added the label.</strong> Marked each row 1 if the player made an All-NBA team that season and 0 if not.</li>
+              <li><strong>Removed noise.</strong> Dropped players with both fewer than 40 games and fewer than 20 minutes per game. No All-NBA player was removed.</li>
+              <li><strong>Normalized by season.</strong> Turned 11 stats (10 per-game stats and true shooting percentage) into z-scores: how far above or below that season's average a player was, in standard deviations. This lets different eras be compared.</li>
+              <li><strong>Filled blanks.</strong> 1,256 player-seasons had no three-point percentage because no three was attempted. Their z-score was set to 0, the league average.</li>
+            </ol>
+          </div>
+          <div role="tabpanel" id="panel-training" aria-labelledby="tab-training" tabindex="0" hidden>
+            <!-- Why this model -->
+            <section class="block">
+              <h3 class="block-title">Why a Random Forest</h3>
+              <p>It combines many decision trees, so it can pick up patterns where several stats matter together. It copes well with stats that overlap, gives each player a probability we can rank, and shows which stats it relied on.</p>
+            </section>
+
+            <!-- Starting settings -->
+            <section class="block">
+              <h3 class="block-title">Starting configuration</h3>
+              <p>The model looks at 18 stats for each player-season and started with these settings.</p>
+                <div class="table-wrap">
+                  <table class="text-table">
+                    <thead>
+                      <tr><th scope="col">Setting</th><th scope="col">Starting value</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">Number of trees</th><td>300</td></tr>
+                      <tr><th scope="row">Tree depth</th><td>No limit</td></tr>
+                      <tr><th scope="row">Smallest final group</th><td>1 player</td></tr>
+                      <tr><th scope="row">Stats considered at each split</th><td>About 4 of 18</td></tr>
+                      <tr><th scope="row">Class weighting</th><td>All-NBA players weighted up, since they are about 4% of rows</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+            </section>
+
+            <!-- How the seasons were divided and how the model learns -->
+            <section class="block">
+              <h3 class="block-title">How it was trained</h3>
+              <p>We split the data by season, so the model is always judged on years it has not learned from.</p>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr><th scope="col">Set</th><th scope="col">Seasons</th><th scope="col">Player-seasons</th><th scope="col">All-NBA</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">Train</th><td>1980-2010</td><td>9,420</td><td>420</td></tr>
+                      <tr><th scope="row">Tune</th><td>2011-2018</td><td>2,860</td><td>120</td></tr>
+                      <tr><th scope="row">Test</th><td>2019-2025</td><td>2,636</td><td>105</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              <ol class="step-list">
+                <li>Each tree studies past players and learns a series of yes-or-no questions about their stats that separate All-NBA players from everyone else.</li>
+                <li>For a new player, every tree gives its answer, and together they produce a probability of making All-NBA.</li>
+                <li>In each season, the 15 players with the highest probability are the prediction.</li>
+              </ol>
+            </section>
+
+            <!-- Tuning outcome -->
+            <section class="block">
+              <h3 class="block-title">Tuning</h3>
+              <p>Before testing, we tried 81 combinations of four settings (number of trees, tree depth, smallest final group and stats per split) on the 2011-2018 seasons. The best score was 91 of 120 (75.8%), the same as our starting settings, so <strong>tuning made no difference</strong> and we kept the original configuration.</p>
+              <p>Scores only ranged from 84 to 91. The one clear pattern was that very shallow trees did worse.</p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final results: accuracy cards beside the feature importance graph -->
+      <section aria-labelledby="final-title">
+        <h2 class="section-title" id="final-title">Final Results &amp; Feature Importance</h2>
+        <div class="results">
+          <div class="results-scores">
+            <article class="stat">
+              <h3 class="stat-label">Random Forest accuracy</h3>
+              <p class="stat-value stat-value-accent">82.9%</p>
+              <p class="stat-note">87 of 105 picks correct, 2019-2025</p>
+            </article>
+            <article class="stat">
+              <h3 class="stat-label">Baseline accuracy</h3>
+              <p class="stat-value">64.8%</p>
+              <p class="stat-note">68 of 105, picking the top 15 scorers</p>
+            </article>
+            <article class="stat">
+              <h3 class="stat-label">Improvement</h3>
+              <p class="stat-value">+19 picks</p>
+              <p class="stat-note">18.1 points more accurate than the baseline</p>
+            </article>
+          </div>
+          <figure class="panel panel-auto">
+            <figcaption class="block-title">Feature importance</figcaption>
+            <a href="../../docs/figures/feature_importance.png" target="_blank" rel="noopener" title="Open full size"><img src="../../docs/figures/feature_importance.png" alt="Bar charts of which stats the Random Forest relies on, by built-in and permutation importance"></a>
+          </figure>
+        </div>
+
+        <!-- What each side means -->
+        <div class="grid results-notes">
+          <article class="panel panel-auto">
+            <h3 class="block-title">What the scores imply</h3>
+            <p>On seasons it never learned from, the model clearly beat picking the top scorers. Player and team stats together predict most All-NBA selections, but about one pick in six is still wrong.</p>
+          </article>
+          <article class="panel panel-auto">
+            <h3 class="block-title">What feature importance implies</h3>
+            <p>The model relies most on player efficiency rating, with win shares and team win percentage also high when stats are shuffled. To this model, all-around impact and winning matter far more than shooting percentages.</p>
           </article>
         </div>
-        <figure class="panel panel-auto">
-          <figcaption class="block-title">Feature importance</figcaption>
-          <a href="../../docs/figures/feature_importance.png" target="_blank" rel="noopener" title="Open full size"><img src="../../docs/figures/feature_importance.png" alt="Bar charts of which stats the Random Forest relies on, by built-in and permutation importance"></a>
-        </figure>
-      </div>
+      </section>
 
-      <!-- What each side means -->
-      <div class="grid results-notes">
-        <article class="panel panel-auto">
-          <h3 class="block-title">What the scores imply</h3>
-          <p>On seasons it never learned from, the model clearly beat picking the top scorers. Player and team stats together predict most All-NBA selections, but about one pick in six is still wrong.</p>
-        </article>
-        <article class="panel panel-auto">
-          <h3 class="block-title">What feature importance implies</h3>
-          <p>The model relies most on player efficiency rating, with win shares and team win percentage also high when stats are shuffled. To this model, all-around impact and winning matter far more than shooting percentages.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Graphs: two panels side by side on wide screens -->
-    <section aria-labelledby="findings-title">
-      <h2 class="section-title" id="findings-title">Other Findings</h2>
-      <div class="grid">
-        <figure class="panel">
-          <figcaption class="block-title">Average per-game stats, All-NBA players vs everyone else</figcaption>
-          <a href="../../docs/figures/per_game_all_nba_vs_rest.png" target="_blank" rel="noopener" title="Open full size"><img src="../../docs/figures/per_game_all_nba_vs_rest.png" alt="Average per-game stats, All-NBA players vs everyone else"></a>
-          <ul class="graph-notes">
-            <li><strong>What it shows:</strong> Side-by-side bars of eight average per-game stats for All-NBA player-seasons and all other player-seasons.</li>
-            <li><strong>What it means:</strong> All-NBA players are clearly above average on every stat shown.</li>
-            <li><strong>Why it matters to us:</strong> It answers our supporting question of which stats separate All-NBA players from the rest, and it tells us which stats should carry the most weight in the model.</li>
-          </ul>
-        </figure>
-        <figure class="panel">
-          <figcaption class="block-title">All-NBA rate by team win %</figcaption>
-          <a href="../../docs/figures/all_nba_rate_by_win_pct.png" target="_blank" rel="noopener" title="Open full size"><img src="../../docs/figures/all_nba_rate_by_win_pct.png" alt="All-NBA rate by team win %"></a>
-          <ul class="graph-notes">
-            <li><strong>What it shows:</strong> The share of players who made All-NBA within each team win % bucket, rising from 0.2% on teams under .300 to 12.3% on teams at .700 or better.</li>
-            <li><strong>What it means:</strong> Playing for a winning team makes All-NBA much more likely, but it doesn't decide it.</li>
-            <li><strong>Why it matters to us:</strong> It supports including team win % as a model feature and shows that player stats alone won't capture everything voters consider.</li>
-          </ul>
-        </figure>
-        <figure class="panel">
-          <figcaption class="block-title">Win shares vs points per game</figcaption>
-          <a href="../../docs/figures/win_shares_vs_points.png" target="_blank" rel="noopener" title="Open full size"><img src="../../docs/figures/win_shares_vs_points.png" alt="Win shares vs points per game"></a>
-          <ul class="graph-notes">
-            <li><strong>What it shows:</strong> A scatter of every player-season by points per game and win shares, with All-NBA players in red; they cluster in the upper right.</li>
-            <li><strong>What it means:</strong> Strong stats are necessary but not sufficient: among players with at least 18 points per game and 8 win shares, 491 made All-NBA and 325 did not.</li>
-            <li><strong>Why it matters to us:</strong> This overlap is the realistic limit on how accurate a stats-only model can be.</li>
-          </ul>
-        </figure>
-        <figure class="panel">
-          <figcaption class="block-title">League-average true shooting % by season</figcaption>
-          <a href="../../docs/figures/ts_percent_by_season.png" target="_blank" rel="noopener" title="Open full size"><img src="../../docs/figures/ts_percent_by_season.png" alt="League-average true shooting % by season"></a>
-          <ul class="graph-notes">
-            <li><strong>What it shows:</strong> The average true shooting % of all players in each season from 1980 to 2025.</li>
-            <li><strong>What it means:</strong> The league's shooting efficiency changes a lot over time, so the same raw percentage means different things in different eras.</li>
-            <li><strong>Why it matters to us:</strong> It justifies converting stats to z-scores within each season before training, so players from different eras can be compared fairly.</li>
-          </ul>
-        </figure>
-      </div>
-    </section>
-  </main>
+      <!-- Graphs: two panels side by side on wide screens -->
+      <section aria-labelledby="findings-title">
+        <h2 class="section-title" id="findings-title">Other Findings</h2>
+        <div class="grid">
+          <figure class="panel">
+            <figcaption class="block-title">Average per-game stats, All-NBA players vs everyone else</figcaption>
+            <a href="../../docs/figures/per_game_all_nba_vs_rest.png" target="_blank" rel="noopener" title="Open full size"><img src="../../docs/figures/per_game_all_nba_vs_rest.png" alt="Average per-game stats, All-NBA players vs everyone else"></a>
+            <ul class="graph-notes">
+              <li><strong>What it shows:</strong> Side-by-side bars of eight average per-game stats for All-NBA player-seasons and all other player-seasons.</li>
+              <li><strong>What it means:</strong> All-NBA players are clearly above average on every stat shown.</li>
+              <li><strong>Why it matters to us:</strong> It answers our supporting question of which stats separate All-NBA players from the rest, and it tells us which stats should carry the most weight in the model.</li>
+            </ul>
+          </figure>
+          <figure class="panel">
+            <figcaption class="block-title">All-NBA rate by team win %</figcaption>
+            <a href="../../docs/figures/all_nba_rate_by_win_pct.png" target="_blank" rel="noopener" title="Open full size"><img src="../../docs/figures/all_nba_rate_by_win_pct.png" alt="All-NBA rate by team win %"></a>
+            <ul class="graph-notes">
+              <li><strong>What it shows:</strong> The share of players who made All-NBA within each team win % bucket, rising from 0.2% on teams under .300 to 12.3% on teams at .700 or better.</li>
+              <li><strong>What it means:</strong> Playing for a winning team makes All-NBA much more likely, but it doesn't decide it.</li>
+              <li><strong>Why it matters to us:</strong> It supports including team win % as a model feature and shows that player stats alone won't capture everything voters consider.</li>
+            </ul>
+          </figure>
+          <figure class="panel">
+            <figcaption class="block-title">Win shares vs points per game</figcaption>
+            <a href="../../docs/figures/win_shares_vs_points.png" target="_blank" rel="noopener" title="Open full size"><img src="../../docs/figures/win_shares_vs_points.png" alt="Win shares vs points per game"></a>
+            <ul class="graph-notes">
+              <li><strong>What it shows:</strong> A scatter of every player-season by points per game and win shares, with All-NBA players in red; they cluster in the upper right.</li>
+              <li><strong>What it means:</strong> Strong stats are necessary but not sufficient: among players with at least 18 points per game and 8 win shares, 491 made All-NBA and 325 did not.</li>
+              <li><strong>Why it matters to us:</strong> This overlap is the realistic limit on how accurate a stats-only model can be.</li>
+            </ul>
+          </figure>
+          <figure class="panel">
+            <figcaption class="block-title">League-average true shooting % by season</figcaption>
+            <a href="../../docs/figures/ts_percent_by_season.png" target="_blank" rel="noopener" title="Open full size"><img src="../../docs/figures/ts_percent_by_season.png" alt="League-average true shooting % by season"></a>
+            <ul class="graph-notes">
+              <li><strong>What it shows:</strong> The average true shooting % of all players in each season from 1980 to 2025.</li>
+              <li><strong>What it means:</strong> The league's shooting efficiency changes a lot over time, so the same raw percentage means different things in different eras.</li>
+              <li><strong>Why it matters to us:</strong> It justifies converting stats to z-scores within each season before training, so players from different eras can be compared fairly.</li>
+            </ul>
+          </figure>
+        </div>
+      </section>
+    </main>
+  </div>
   <script src="tabs.js"></script>
 </body>
 </html>
