@@ -23,6 +23,9 @@ body {
   color: var(--text);
   font: 16px/1.6 "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
+  /* Read-only page: no blinking text cursor and no editing-style pointer */
+  caret-color: transparent;
+  cursor: default;
 }
 
 /* Layout: centered column with consistent spacing between sections */
