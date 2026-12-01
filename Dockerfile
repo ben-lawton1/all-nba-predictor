@@ -1,19 +1,17 @@
-# Container that runs the whole analysis: data build, tables and graphs, model.
-FROM python:3.12-slim
+# Container that serves the results web page (code/web/) on port 80.
+# Build: docker build -t allnba .
+# Run:   docker run --rm -d -p 127.0.0.1:8123:80 --name allnba-web allnba
+# The page only shows results that are already committed (graphs and numbers),
+# so the analysis scripts do not run here; see the README to re-run them.
 
-# Install the pinned libraries first so Docker can cache this step.
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Small web server image
+FROM nginx:alpine
 
-# Copy in the code and the input data (plus the folders the results are written to).
-COPY code ./code
-COPY data ./data
-COPY docs ./docs
-COPY report ./report
+# The page and its styles and scripts go at the site root.
+COPY code/web/ /usr/share/nginx/html/
 
-# The scripts use paths relative to code/, so start there.
-WORKDIR /app/code
+# The graphs go at /docs/figures, which is where the page's ../../docs/figures links point.
+COPY docs/figures/ /usr/share/nginx/html/docs/figures/
 
-# By default, run every step in order (train_model.py restarts the model log).
-CMD ["sh", "-c", "python build_dataset.py && python clean_data.py && python normalize_data.py && python descriptive_stats.py && python train_model.py && python tune_model.py && python feature_importance.py && python evaluate_model.py"]
+# nginx listens on port 80 inside the container (what the Discovery service expects).
+EXPOSE 80

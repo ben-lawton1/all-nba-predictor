@@ -38,14 +38,34 @@ The model data has 14,916 player-seasons, 645 of them All-NBA
 
 # How to Run
 
-Everything runs in Docker, so nothing needs installing on your machine. The `Dockerfile` installs the pinned libraries from `requirements.txt` (a `pip freeze` of the environment) and runs every step in order. From the repo root:
+Everything runs in Docker, so nothing needs installing on your machine. From the repo root:
+
+**1. View the results page.** The `Dockerfile` builds a small web server that shows the page in `code/web/` with the graphs from `docs/figures/` (the analysis scripts do not run in this container). Then open http://localhost:8123.
 
 ```bash
 docker build -t allnba .
-docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/app allnba
+docker run --rm -d -p 127.0.0.1:8123:80 --name allnba-web allnba
 ```
 
-The second command mounts the repo, so the results land in your `data/`, `docs/` and `report/` folders. The tuning step trains 81 forests and takes a few minutes. The scripts must run in the order below: `train_model.py` restarts the model log, and the later scripts add their sections to it.
+Stop it with `docker rm -f allnba-web`. The container listens on port 80, so a hosting service can map it to its own port.
+
+**2. Re-run the analysis.** This rebuilds the data, tables, graphs and model results from `data/source/`, using the pinned libraries in `requirements.txt`. The tuning step trains 81 forests and takes a few minutes. The scripts must run in the order below, because `train_model.py` restarts the model log and the later scripts add their sections to it.
+
+```bash
+docker run --rm -v "$PWD":/w -w /w/code python:3.12-slim sh -c "
+  pip install -q -r ../requirements.txt &&
+  python build_dataset.py && python clean_data.py && python normalize_data.py &&
+  python descriptive_stats.py &&
+  python train_model.py && python tune_model.py &&
+  python feature_importance.py && python evaluate_model.py &&
+  chown -R $(id -u):$(id -g) /w"
+```
+
+**3. Run the tests.** The results are saved to `tests/test_results.txt`.
+
+```bash
+docker run --rm -v "$PWD":/w:ro -w /w -e PYTHONDONTWRITEBYTECODE=1 python:3.12-slim sh -c "pip install -q -r requirements.txt && python -m pytest tests -v -ra -p no:cacheprovider" 2>&1 | tee tests/test_results.txt
+```
 
 | Script | What it does | Output |
 |---|---|---|
@@ -62,15 +82,16 @@ The second command mounts the repo, so the results land in your `data/`, `docs/`
 # Repo Layout
 
 ```
-code/      the scripts above
+code/      the scripts above, and web/ (the results page)
 data/      source/ (raw input CSVs) and the raw, clean and normalized datasets
 docs/      figures/ (graphs) and tables/ (CSV tables) made by the scripts
 report/    written results: graph descriptions, tuning, final test, feature importance, model log
-tests/     verification of the code
+tests/     pytest tests for the scripts, and their saved results
+Dockerfile  builds the container that serves the results page (.dockerignore keeps the build small)
 ```
 
 Start with `report/model-test.md` for the final results and `report/README.md` for the graphs.
 
 # Technologies
 
-Python 3.12, pandas (data tables), scikit-learn (Random Forest), matplotlib (graphs), Docker (to run it).
+Python 3.12, pandas (data tables), scikit-learn (Random Forest), matplotlib (graphs), Docker, with nginx serving the results page.

@@ -1,0 +1,4 @@
+# Keep the build context small: only the web page and the graphs are copied into the image.
+*
+!code/web
+!docs/figures
