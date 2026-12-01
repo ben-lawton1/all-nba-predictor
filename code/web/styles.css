@@ -149,12 +149,42 @@ tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
 .block p { margin: 0 0 var(--space-2); }
 .block p:last-child { margin-bottom: 0; }
 
-/* Drop-down: click the summary line to show or hide the details */
-.dropdown summary { min-height: 44px; padding: var(--space-1) 0; color: var(--accent); font-weight: 600; cursor: pointer; }
-
 /* Graph notes: the three points under each graph */
 .graph-notes { margin: var(--space-2) 0 0; padding-left: var(--space-3); }
 .graph-notes li + li { margin-top: var(--space-1); }
+
+/* Final results: score cards on the left, graph on the right (stacked when narrow) */
+.results { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(0, 3fr); gap: var(--space-2); }
+.results-scores { display: grid; gap: var(--space-2); }
+.results-notes { margin-top: var(--space-2); }
+.results-notes p { margin: 0; }
+
+@media (max-width: 800px) {
+  .results { grid-template-columns: 1fr; }
+}
+
+/* Hover: cards lift very slightly and get a soft glow (mouse devices only) */
+.stat,
+.panel { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+
+@media (hover: hover) {
+  .stat:hover,
+  .panel:hover {
+    transform: scale(1.015);
+    border-color: rgba(255, 77, 99, 0.45);
+    box-shadow: 0 0 18px rgba(255, 77, 99, 0.18);
+  }
+
+  /* Large containers (tabs, table) only glow, so their content does not move */
+  .panel[data-tabs]:hover,
+  section.panel:hover { transform: none; }
+}
+
+/* No movement for people who ask their system to reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .stat, .panel { transition: none; }
+  .stat:hover, .panel:hover { transform: none !important; }
+}
 
 /* Accessibility: visible keyboard focus */
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
