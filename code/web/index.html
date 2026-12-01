@@ -101,7 +101,41 @@
             </table>
           </div>
         </div>
-        <div role="tabpanel" id="panel-cleaning" aria-labelledby="tab-cleaning" tabindex="0" hidden></div>
+        <div role="tabpanel" id="panel-cleaning" aria-labelledby="tab-cleaning" tabindex="0" hidden>
+          <!-- Key numbers from cleaning and normalizing -->
+          <div class="stats stats-inset">
+            <article class="stat">
+              <h3 class="stat-label">Rows after merging</h3>
+              <p class="stat-value">19,968</p>
+              <p class="stat-note">One per player-season, 1980-2025</p>
+            </article>
+            <article class="stat">
+              <h3 class="stat-label">Rows after cleaning</h3>
+              <p class="stat-value">14,916</p>
+              <p class="stat-note">5,052 removed; 2,561 players remain</p>
+            </article>
+            <article class="stat">
+              <h3 class="stat-label">All-NBA rows</h3>
+              <p class="stat-value">645</p>
+              <p class="stat-note">All kept; share rose from 3.2% to 4.3%</p>
+            </article>
+            <article class="stat">
+              <h3 class="stat-label">Columns</h3>
+              <p class="stat-value">25 → 36</p>
+              <p class="stat-note">11 z-score columns added</p>
+            </article>
+          </div>
+
+          <!-- The steps, in the order they run -->
+          <ol class="step-list">
+            <li><strong>Merged the files.</strong> Joined the player and team tables into one row per player per season, covering 1980 through 2025. We left out 2026 because it has no All-NBA results yet.</li>
+            <li><strong>Handled traded players.</strong> Kept each traded player's combined season row, using the win percentage of the team they played the most games for.</li>
+            <li><strong>Added the label.</strong> Marked each row 1 if the player made an All-NBA team that season and 0 if not.</li>
+            <li><strong>Removed noise.</strong> Dropped players with both fewer than 40 games and fewer than 20 minutes per game. No All-NBA player was removed.</li>
+            <li><strong>Normalized by season.</strong> Turned 11 stats (10 per-game stats and true shooting percentage) into z-scores: how far above or below that season's average a player was, in standard deviations. This lets different eras be compared.</li>
+            <li><strong>Filled blanks.</strong> 1,256 player-seasons had no three-point percentage because no three was attempted. Their z-score was set to 0, the league average.</li>
+          </ol>
+        </div>
         <div role="tabpanel" id="panel-training" aria-labelledby="tab-training" tabindex="0" hidden></div>
       </div>
     </section>

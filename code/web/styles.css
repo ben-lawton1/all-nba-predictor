@@ -133,5 +133,11 @@ tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
 .tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
 .tab:focus-visible { outline-offset: -2px; }
 
+/* Tiles inside a panel, and the numbered steps below them */
+.stats-inset { margin-bottom: var(--space-3); }
+.stats-inset .stat { min-height: 0; background: var(--bg); }
+.step-list { margin: 0; padding-left: var(--space-3); }
+.step-list li + li { margin-top: var(--space-2); }
+
 /* Accessibility: visible keyboard focus */
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
