@@ -15,12 +15,83 @@
   </header>
 
   <main class="page">
-    <!-- Headline numbers: one tile per key figure -->
-    <section class="stats" aria-label="Key figures">
-      <article class="stat"></article>
-      <article class="stat"></article>
-      <article class="stat"></article>
-      <article class="stat"></article>
+    <!-- Headline numbers: the model, its score and the baseline's score -->
+    <section class="summary" aria-labelledby="summary-title">
+      <h2 class="section-title" id="summary-title">Model Result Summary</h2>
+      <div class="stats">
+        <article class="stat">
+          <h3 class="stat-label">Model</h3>
+          <p class="stat-value">Random Forest</p>
+          <p class="stat-note">300 trees, 18 features, trained on 1980-2010</p>
+        </article>
+        <article class="stat">
+          <h3 class="stat-label">Model score</h3>
+          <p class="stat-value stat-value-accent">82.9%</p>
+          <p class="stat-note">87 of 105 picks correct, 2019-2025</p>
+        </article>
+        <article class="stat">
+          <h3 class="stat-label">Baseline score</h3>
+          <p class="stat-value">64.8%</p>
+          <p class="stat-note">68 of 105, picking the top 15 scorers</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Why: the main question and the four supporting questions -->
+    <section aria-labelledby="why-title">
+      <h2 class="section-title" id="why-title">Why?</h2>
+      <div class="panel panel-auto">
+        <h3 class="stat-label">Main question</h3>
+        <p class="question-main">Can we predict which 15 players will make the All-NBA teams from their statistics?</p>
+        <h3 class="stat-label">Supporting questions</h3>
+        <ol class="question-list">
+          <li>Which stats separate All-NBA players from everyone else?</li>
+          <li>Do All-NBA players come from winning teams?</li>
+          <li>Are strong stats alone enough to make an All-NBA team?</li>
+          <li>Has league-wide shooting efficiency changed over time?</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Dataset: where it came from, what it holds and what we pulled from it -->
+    <section aria-labelledby="dataset-title">
+      <h2 class="section-title" id="dataset-title">Dataset Summary</h2>
+      <div class="panel panel-auto">
+        <p class="panel-text">Our data comes from Kaggle: NBA player and team statistics, season by season, going back to 1947. We extracted the stats we need from four of its CSV files.</p>
+        <div class="table-wrap">
+          <table class="text-table">
+            <thead>
+              <tr>
+                <th scope="col">File</th>
+                <th scope="col">What it holds</th>
+                <th scope="col">Stats extracted</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <th scope="row">Advanced.csv</th>
+              <td>Advanced player metrics</td>
+              <td>Season, player ID, player name, team, games played, usage percentage, value over replacement player, player efficiency rating, win shares, box plus/minus, true shooting percentage</td>
+            </tr>
+            <tr>
+              <th scope="row">Player Per Game.csv</th>
+              <td>Per-game player stats</td>
+              <td>Season, player ID, player name, team, position, games played, and per game: minutes, field goal attempts, field goal percentage, three-point percentage, total rebounds, assists, steals, blocks, turnovers, points</td>
+            </tr>
+            <tr>
+              <th scope="row">Team Summaries.csv</th>
+              <td>Team records, used for win %</td>
+              <td>Season, team name, team abbreviation, wins, losses</td>
+            </tr>
+            <tr>
+              <th scope="row">End of Season Teams.csv</th>
+              <td>All-NBA selections, our label</td>
+              <td>Season, award type, team number (first, second or third), player name, player ID</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <!-- Graphs: two panels side by side on wide screens -->
