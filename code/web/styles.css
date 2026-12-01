@@ -175,9 +175,8 @@ tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
     box-shadow: 0 0 18px rgba(255, 77, 99, 0.18);
   }
 
-  /* Large containers (tabs, table) only glow, so their content does not move */
-  .panel[data-tabs]:hover,
-  section.panel:hover { transform: none; }
+  /* The large tabs container only glows, so its content does not move */
+  .panel[data-tabs]:hover { transform: none; }
 }
 
 /* No movement for people who ask their system to reduce motion */
