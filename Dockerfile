@@ -5,7 +5,7 @@
 # so the analysis scripts do not run here; see the README to re-run them.
 
 # Small web server image
-FROM nginx:alpine
+FROM nginx:latest
 
 # The page and its styles and scripts go at the site root.
 COPY code/web/ /usr/share/nginx/html/
