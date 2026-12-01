@@ -298,7 +298,19 @@
       </section>
     </main>
   </div>
+  <!-- Full-screen graph viewer, filled in when a graph is clicked -->
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-box">
+      <div class="viewer-bar">
+        <h2 class="viewer-title" id="viewer-title"></h2>
+        <button type="button" class="viewer-close" id="viewer-close" aria-label="Close graph" autofocus>&times;</button>
+      </div>
+      <img class="viewer-image" id="viewer-image" alt="">
+      <ul class="graph-notes" id="viewer-notes"></ul>
+    </div>
+  </dialog>
   <script src="tabs.js"></script>
   <script src="nav.js"></script>
+  <script src="viewer.js"></script>
 </body>
 </html>
