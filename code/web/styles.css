@@ -1,0 +1,89 @@
+/* Design tokens: dark colors, spacing and shape used across the page */
+:root {
+  --bg: #0b0c0f;
+  --surface: #15171c;
+  --border: #262a33;
+  --text: #f2f3f5;
+  --text-muted: #9aa5b1;
+  --accent: #ff4d63;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 40px;
+  --radius: 14px;
+  color-scheme: dark;
+}
+
+/* Base: reset sizing, system font, page background */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Layout: centered column with consistent spacing between sections */
+.page-header,
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-2);
+}
+
+.page-header { padding-top: var(--space-4); padding-bottom: var(--space-3); }
+.page-header h1 { margin: 0; font-size: 30px; letter-spacing: -0.02em; }
+.page-header p { margin: var(--space-1) 0 0; color: var(--text-muted); }
+
+.page {
+  display: grid;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+}
+
+/* Grids: stat tiles and graph panels wrap to fit the screen */
+.stats,
+.grid { display: grid; gap: var(--space-2); }
+
+.stats { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
+
+/* Surfaces: shared card look for tiles and panels */
+.stat,
+.panel {
+  margin: 0;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+}
+
+.stat { min-height: 110px; }
+.panel { min-height: 320px; }
+.panel img { display: block; width: 100%; height: auto; border-radius: var(--space-1); }
+
+/* Tables: aligned numbers, thin row dividers, sideways scroll if needed */
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th, td {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--text-muted); font-weight: 600; }
+tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
+
+/* Accessibility: visible keyboard focus */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
