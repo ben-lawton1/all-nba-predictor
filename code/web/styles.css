@@ -107,5 +107,31 @@ tbody tr:hover { background: rgba(255, 255, 255, 0.04); }
 .question-list { margin: var(--space-1) 0 0; padding-left: var(--space-3); }
 .question-list li + li { margin-top: var(--space-1); }
 
+/* Tabs: a row of buttons with the selected one underlined */
+.tab-list {
+  display: flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.tab {
+  min-height: 44px;
+  padding: var(--space-1) var(--space-2);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+.tab:focus-visible { outline-offset: -2px; }
+
 /* Accessibility: visible keyboard focus */
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

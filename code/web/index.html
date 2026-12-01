@@ -56,41 +56,53 @@
     <!-- Dataset: where it came from, what it holds and what we pulled from it -->
     <section aria-labelledby="dataset-title">
       <h2 class="section-title" id="dataset-title">Dataset Summary</h2>
-      <div class="panel panel-auto">
-        <p class="panel-text">Our data comes from Kaggle: NBA player and team statistics, season by season, going back to 1947. We extracted the stats we need from four of its CSV files.</p>
-        <div class="table-wrap">
-          <table class="text-table">
-            <thead>
-              <tr>
-                <th scope="col">File</th>
-                <th scope="col">What it holds</th>
-                <th scope="col">Stats extracted</th>
-              </tr>
-            </thead>
-            <tbody>
-            <tr>
-              <th scope="row">Advanced.csv</th>
-              <td>Advanced player metrics</td>
-              <td>Season, player ID, player name, team, games played, usage percentage, value over replacement player, player efficiency rating, win shares, box plus/minus, true shooting percentage</td>
-            </tr>
-            <tr>
-              <th scope="row">Player Per Game.csv</th>
-              <td>Per-game player stats</td>
-              <td>Season, player ID, player name, team, position, games played, and per game: minutes, field goal attempts, field goal percentage, three-point percentage, total rebounds, assists, steals, blocks, turnovers, points</td>
-            </tr>
-            <tr>
-              <th scope="row">Team Summaries.csv</th>
-              <td>Team records, used for win %</td>
-              <td>Season, team name, team abbreviation, wins, losses</td>
-            </tr>
-            <tr>
-              <th scope="row">End of Season Teams.csv</th>
-              <td>All-NBA selections, our label</td>
-              <td>Season, award type, team number (first, second or third), player name, player ID</td>
-            </tr>
-            </tbody>
-          </table>
+      <div class="panel panel-auto" data-tabs>
+        <!-- Tab buttons: one per topic -->
+        <div class="tab-list" role="tablist" aria-labelledby="dataset-title">
+          <button type="button" role="tab" class="tab" id="tab-dataset" aria-controls="panel-dataset" aria-selected="true">The Dataset</button>
+          <button type="button" role="tab" class="tab" id="tab-cleaning" aria-controls="panel-cleaning" aria-selected="false" tabindex="-1">Cleaning the Data</button>
+          <button type="button" role="tab" class="tab" id="tab-training" aria-controls="panel-training" aria-selected="false" tabindex="-1">Training the Model</button>
         </div>
+
+        <!-- Tab panels: only the selected one is shown -->
+        <div role="tabpanel" id="panel-dataset" aria-labelledby="tab-dataset" tabindex="0">
+          <p class="panel-text">Our data comes from Kaggle: NBA player and team statistics, season by season, going back to 1947. We extracted the stats we need from four of its CSV files.</p>
+          <div class="table-wrap">
+            <table class="text-table">
+              <thead>
+                <tr>
+                  <th scope="col">File</th>
+                  <th scope="col">What it holds</th>
+                  <th scope="col">Stats extracted</th>
+                </tr>
+              </thead>
+              <tbody>
+              <tr>
+                <th scope="row">Advanced.csv</th>
+                <td>Advanced player metrics</td>
+                <td>Season, player ID, player name, team, games played, usage percentage, value over replacement player, player efficiency rating, win shares, box plus/minus, true shooting percentage</td>
+              </tr>
+              <tr>
+                <th scope="row">Player Per Game.csv</th>
+                <td>Per-game player stats</td>
+                <td>Season, player ID, player name, team, position, games played, and per game: minutes, field goal attempts, field goal percentage, three-point percentage, total rebounds, assists, steals, blocks, turnovers, points</td>
+              </tr>
+              <tr>
+                <th scope="row">Team Summaries.csv</th>
+                <td>Team records, used for win %</td>
+                <td>Season, team name, team abbreviation, wins, losses</td>
+              </tr>
+              <tr>
+                <th scope="row">End of Season Teams.csv</th>
+                <td>All-NBA selections, our label</td>
+                <td>Season, award type, team number (first, second or third), player name, player ID</td>
+              </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div role="tabpanel" id="panel-cleaning" aria-labelledby="tab-cleaning" tabindex="0" hidden></div>
+        <div role="tabpanel" id="panel-training" aria-labelledby="tab-training" tabindex="0" hidden></div>
       </div>
     </section>
 
@@ -112,5 +124,6 @@
       </div>
     </section>
   </main>
+  <script src="tabs.js"></script>
 </body>
 </html>
