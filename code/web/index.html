@@ -227,11 +227,46 @@
     </section>
 
     <!-- Graphs: two panels side by side on wide screens -->
-    <section class="grid" aria-label="Graphs">
-      <figure class="panel"></figure>
-      <figure class="panel"></figure>
-      <figure class="panel"></figure>
-      <figure class="panel"></figure>
+    <section aria-labelledby="findings-title">
+      <h2 class="section-title" id="findings-title">Other Findings</h2>
+      <div class="grid">
+        <figure class="panel">
+          <figcaption class="block-title">Average per-game stats, All-NBA players vs everyone else</figcaption>
+          <a href="../../docs/figures/per_game_all_nba_vs_rest.png" target="_blank" rel="noopener" title="Open full size"><img src="../../docs/figures/per_game_all_nba_vs_rest.png" alt="Average per-game stats, All-NBA players vs everyone else"></a>
+          <ul class="graph-notes">
+            <li><strong>What it shows:</strong> Side-by-side bars of eight average per-game stats for All-NBA player-seasons and all other player-seasons.</li>
+            <li><strong>What it means:</strong> All-NBA players are clearly above average on every stat shown.</li>
+            <li><strong>Why it matters to us:</strong> It answers our supporting question of which stats separate All-NBA players from the rest, and it tells us which stats should carry the most weight in the model.</li>
+          </ul>
+        </figure>
+        <figure class="panel">
+          <figcaption class="block-title">All-NBA rate by team win %</figcaption>
+          <a href="../../docs/figures/all_nba_rate_by_win_pct.png" target="_blank" rel="noopener" title="Open full size"><img src="../../docs/figures/all_nba_rate_by_win_pct.png" alt="All-NBA rate by team win %"></a>
+          <ul class="graph-notes">
+            <li><strong>What it shows:</strong> The share of players who made All-NBA within each team win % bucket, rising from 0.2% on teams under .300 to 12.3% on teams at .700 or better.</li>
+            <li><strong>What it means:</strong> Playing for a winning team makes All-NBA much more likely, but it doesn't decide it.</li>
+            <li><strong>Why it matters to us:</strong> It supports including team win % as a model feature and shows that player stats alone won't capture everything voters consider.</li>
+          </ul>
+        </figure>
+        <figure class="panel">
+          <figcaption class="block-title">Win shares vs points per game</figcaption>
+          <a href="../../docs/figures/win_shares_vs_points.png" target="_blank" rel="noopener" title="Open full size"><img src="../../docs/figures/win_shares_vs_points.png" alt="Win shares vs points per game"></a>
+          <ul class="graph-notes">
+            <li><strong>What it shows:</strong> A scatter of every player-season by points per game and win shares, with All-NBA players in red; they cluster in the upper right.</li>
+            <li><strong>What it means:</strong> Strong stats are necessary but not sufficient: among players with at least 18 points per game and 8 win shares, 491 made All-NBA and 325 did not.</li>
+            <li><strong>Why it matters to us:</strong> This overlap is the realistic limit on how accurate a stats-only model can be.</li>
+          </ul>
+        </figure>
+        <figure class="panel">
+          <figcaption class="block-title">League-average true shooting % by season</figcaption>
+          <a href="../../docs/figures/ts_percent_by_season.png" target="_blank" rel="noopener" title="Open full size"><img src="../../docs/figures/ts_percent_by_season.png" alt="League-average true shooting % by season"></a>
+          <ul class="graph-notes">
+            <li><strong>What it shows:</strong> The average true shooting % of all players in each season from 1980 to 2025.</li>
+            <li><strong>What it means:</strong> The league's shooting efficiency changes a lot over time, so the same raw percentage means different things in different eras.</li>
+            <li><strong>Why it matters to us:</strong> It justifies converting stats to z-scores within each season before training, so players from different eras can be compared fairly.</li>
+          </ul>
+        </figure>
+      </div>
     </section>
 
     <!-- Data table: full width, scrolls sideways on small screens -->
