@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/ben/Atlas/code/data-science-proj/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/ben/Atlas/code/data-science-proj
+collecting ... collected 28 items
+
+tests/test_clean_data.py::test_clean_keeps_only_the_right_players PASSED [  3%]
+tests/test_clean_data.py::test_clean_removes_players_low_in_both_games_and_minutes PASSED [  7%]
+tests/test_clean_data.py::test_clean_keeps_players_low_in_only_one_of_games_or_minutes PASSED [ 10%]
+tests/test_clean_data.py::test_clean_keeps_only_seasons_1980_to_2025 PASSED [ 14%]
+tests/test_clean_data.py::test_clean_keeps_every_all_nba_player PASSED   [ 17%]
+tests/test_clean_data.py::test_clean_resets_the_row_numbers PASSED       [ 21%]
+tests/test_clean_data.py::test_clean_does_not_change_the_input_table PASSED [ 25%]
+tests/test_clean_data.py::test_z_scores_add_new_columns_and_keep_the_originals PASSED [ 28%]
+tests/test_clean_data.py::test_z_scores_average_zero_with_spread_one_in_each_season PASSED [ 32%]
+tests/test_clean_data.py::test_z_score_matches_a_hand_calculation PASSED [ 35%]
+tests/test_clean_data.py::test_same_rank_gets_same_z_score_in_different_seasons PASSED [ 39%]
+tests/test_clean_data.py::test_normalize_adds_a_z_column_for_every_stat PASSED [ 42%]
+tests/test_clean_data.py::test_normalize_fills_missing_three_point_z_score_with_zero PASSED [ 46%]
+tests/test_clean_data.py::test_normalize_leaves_no_blank_z_scores PASSED [ 50%]
+tests/test_model.py::test_there_are_18_distinct_features PASSED          [ 53%]
+tests/test_model.py::test_features_never_include_the_answer PASSED       [ 57%]
+tests/test_model.py::test_features_never_include_identifiers PASSED      [ 60%]
+tests/test_model.py::test_every_feature_exists_in_the_normalized_data PASSED [ 64%]
+tests/test_model.py::test_split_sizes_match_the_plan PASSED              [ 67%]
+tests/test_model.py::test_split_boundaries_land_in_the_right_set PASSED  [ 71%]
+tests/test_model.py::test_split_shares_no_season_and_uses_every_row PASSED [ 75%]
+tests/test_model.py::test_top_n_hits_counts_the_right_players PASSED     [ 78%]
+tests/test_model.py::test_top_n_hits_picks_the_highest_scores_not_the_lowest PASSED [ 82%]
+tests/test_model.py::test_top_n_hits_never_picks_more_than_15_per_season PASSED [ 85%]
+tests/test_model.py::test_replacing_a_log_section_swaps_only_that_section PASSED [ 89%]
+tests/test_model.py::test_adding_a_new_log_section_puts_it_at_the_end PASSED [ 92%]
+tests/test_model.py::test_results_table_totals_and_rates PASSED          [ 96%]
+tests/test_model.py::test_model_config_reports_the_settings_actually_used PASSED [100%]
+
+============================== 28 passed in 0.80s ==============================
