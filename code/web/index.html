@@ -140,7 +140,89 @@
             <li><strong>Filled blanks.</strong> 1,256 player-seasons had no three-point percentage because no three was attempted. Their z-score was set to 0, the league average.</li>
           </ol>
         </div>
-        <div role="tabpanel" id="panel-training" aria-labelledby="tab-training" tabindex="0" hidden></div>
+        <div role="tabpanel" id="panel-training" aria-labelledby="tab-training" tabindex="0" hidden>
+          <!-- Why this model -->
+          <section class="block">
+            <h3 class="block-title">Why a Random Forest</h3>
+            <p>It combines many decision trees, so it can pick up patterns where several stats matter together. It copes well with stats that overlap, gives each player a probability we can rank, and shows which stats it relied on.</p>
+          </section>
+
+          <!-- Starting settings -->
+          <section class="block">
+            <h3 class="block-title">Starting configuration</h3>
+            <p>The model looks at 18 stats for each player-season and started with these settings.</p>
+              <div class="table-wrap">
+                <table class="text-table">
+                  <thead>
+                    <tr><th scope="col">Setting</th><th scope="col">Starting value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Number of trees</th><td>300</td></tr>
+                    <tr><th scope="row">Tree depth</th><td>No limit</td></tr>
+                    <tr><th scope="row">Smallest final group</th><td>1 player</td></tr>
+                    <tr><th scope="row">Stats considered at each split</th><td>About 4 of 18</td></tr>
+                    <tr><th scope="row">Class weighting</th><td>All-NBA players weighted up, since they are about 4% of rows</td></tr>
+                  </tbody>
+                </table>
+              </div>
+          </section>
+
+          <!-- How the seasons were divided and how the model learns -->
+          <section class="block">
+            <h3 class="block-title">How it was trained</h3>
+            <p>We split the data by season, so the model is always judged on years it has not learned from.</p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th scope="col">Set</th><th scope="col">Seasons</th><th scope="col">Player-seasons</th><th scope="col">All-NBA</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Train</th><td>1980-2010</td><td>9,420</td><td>420</td></tr>
+                    <tr><th scope="row">Tune</th><td>2011-2018</td><td>2,860</td><td>120</td></tr>
+                    <tr><th scope="row">Test</th><td>2019-2025</td><td>2,636</td><td>105</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            <ol class="step-list">
+              <li>Each tree studies past players and learns a series of yes-or-no questions about their stats that separate All-NBA players from everyone else.</li>
+              <li>For a new player, every tree gives its answer, and together they produce a probability of making All-NBA.</li>
+              <li>In each season, the 15 players with the highest probability are the prediction.</li>
+            </ol>
+          </section>
+
+          <!-- Final test result, with the season-by-season detail folded away -->
+          <section class="block">
+            <h3 class="block-title">Test results</h3>
+            <p>On the 2019-2025 seasons the model picked <strong>87 of 105</strong> All-NBA players correctly (<strong>82.9%</strong>). Picking the top 15 scorers got 68 of 105 (64.8%).</p>
+            <details class="dropdown">
+              <summary>View season-by-season results</summary>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th scope="col">Season</th><th scope="col">Random Forest</th><th scope="col">Top 15 scorers</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">2019</th><td>13 of 15</td><td>11 of 15</td></tr>
+                    <tr><th scope="row">2020</th><td>12 of 15</td><td>8 of 15</td></tr>
+                    <tr><th scope="row">2021</th><td>11 of 15</td><td>8 of 15</td></tr>
+                    <tr><th scope="row">2022</th><td>13 of 15</td><td>13 of 15</td></tr>
+                    <tr><th scope="row">2023</th><td>12 of 15</td><td>10 of 15</td></tr>
+                    <tr><th scope="row">2024</th><td>14 of 15</td><td>11 of 15</td></tr>
+                    <tr><th scope="row">2025</th><td>12 of 15</td><td>7 of 15</td></tr>
+                    <tr><th scope="row">Total</th><td>87 of 105</td><td>68 of 105</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </section>
+
+          <!-- Tuning outcome -->
+          <section class="block">
+            <h3 class="block-title">Tuning</h3>
+            <p>Before testing, we tried 81 combinations of four settings (number of trees, tree depth, smallest final group and stats per split) on the 2011-2018 seasons. The best score was 91 of 120 (75.8%), the same as our starting settings, so <strong>tuning made no difference</strong> and we kept the original configuration.</p>
+            <p>Scores only ranged from 84 to 91. The one clear pattern was that very shallow trees did worse.</p>
+          </section>
+        </div>
       </div>
     </section>
 
